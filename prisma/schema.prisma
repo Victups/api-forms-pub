@@ -1,0 +1,37 @@
+// Schema para desenvolvimento — banco SQLite
+// Produção usa Supabase: prisma/schema.postgresql.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model FormSubmission {
+  id        Int      @id @default(autoincrement())
+  campaign  String   // Identificador da campanha (ex: imoveisluxury, lancamento-serene)
+  nome      String
+  telefone  String
+  email     String
+  perfil    String   // "cliente" ou "corretor"
+  objetivo  String   // "morar" ou "investir"
+  lgpd      Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([campaign])
+  @@map("form_submissions")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}

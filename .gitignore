@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+# .env.development e .env.production são templates; .env não vai pro Git
+.DS_Store
+*.log
+
+# Banco de dados SQLite
+*.db
+*.db-journal
+prisma/dev.db
+prisma/*.db
