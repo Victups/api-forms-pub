@@ -4,8 +4,7 @@ API para receber dados de formulários usando Prisma, Express e TypeScript.
 
 **Banco:** desenvolvimento = SQLite | produção = Supabase (PostgreSQL)
 
-Para uso em **campanha de anúncios** (corretora): rate limit, paginação e otimizações estão em [docs/OTIMIZACAO-CAMPANHA.md](docs/OTIMIZACAO-CAMPANHA.md).
-
+Para uso em **campanha de anúncios** (corretora): rate limit, paginação e otimizações.
 ## 🚀 Como começar
 
 ### 1. Instalar dependências
